@@ -1,6 +1,6 @@
 // YIN with decimation, DC-independent difference and parabolic interpolation.
 export function detectPitch(samples, sampleRate, threshold=0.12){
- const stride=sampleRate>=32000?2:1, rate=sampleRate/stride;
+ const stride=1, rate=sampleRate;
  const x=new Float32Array(Math.floor(samples.length/stride));
  for(let i=0;i<x.length;i++){let s=0;for(let j=0;j<stride;j++)s+=samples[i*stride+j];x[i]=s/stride;}
  const minTau=Math.max(2,Math.floor(rate/2000)), maxTau=Math.min(Math.ceil(rate/25)+1,Math.floor(x.length/2)-1), size=x.length-maxTau;
